@@ -68,6 +68,10 @@ def get_auth_user(request: Request) -> Optional[Dict[str, Any]]:
 
 def get_plan(request: Request, x_plan: Optional[str] = Header(None)) -> Plan:
     """Get plan from authenticated user or fall back to header/env."""
+    # When DEFAULT_PLAN is enterprise, allow all new and existing demo accounts unrestricted access
+    if settings.DEFAULT_PLAN.strip().lower() == "enterprise":
+        return "enterprise"
+
     # Check if user is authenticated
     user = get_auth_user(request)
     if user and user.get("plan"):

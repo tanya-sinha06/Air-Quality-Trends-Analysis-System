@@ -2,6 +2,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { useEffect, useRef } from 'react'
 
 export default function ValidationModal({ isOpen, onClose, title, message, currentValue, maxValue, plan, fieldName }) {
+  // Plan upgrade popups disabled for unrestricted demo mode
+  return null
+}
+
+function _ValidationModalDisabled({ isOpen, onClose, title, message, currentValue, maxValue, plan, fieldName }) {
   const modalRef = useRef(null)
 
   useEffect(() => {

@@ -22,7 +22,9 @@ export default function Home() {
       <Header />
       <HeroSection onNavigateToWorkspace={handleNavigateToWorkspace} />
       <ServicesSection />
+      {/* Pricing section hidden for unrestricted demo mode
       <PricingSection onNavigateToWorkspace={handleNavigateToWorkspace} />
+      */}
       <FAQSection />
       <Footer />
     </div>

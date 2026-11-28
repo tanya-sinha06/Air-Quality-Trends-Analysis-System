@@ -8,9 +8,9 @@ export const api = axios.create({
     withCredentials: true, // Enable cookies for authentication
 });
 
-// Inject plan header (your backend enforces tiers by X-PLAN)
+// Inject plan header (defaults to enterprise for unrestricted demo access)
 api.interceptors.request.use((config) => {
-    config.headers["X-PLAN"] = import.meta.env.VITE_PLAN || "free";
+    config.headers["X-PLAN"] = import.meta.env.VITE_PLAN || "enterprise";
     return config;
 });
 

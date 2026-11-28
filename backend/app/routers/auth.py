@@ -40,7 +40,7 @@ def signup(request: SignupRequest, response: Response, db: Session = Depends(get
         user = User(
             email=request.email,
             password_hash=hashed_pw,
-            plan="free"
+            plan=settings.DEFAULT_PLAN
         )
         db.add(user)
         db.commit()

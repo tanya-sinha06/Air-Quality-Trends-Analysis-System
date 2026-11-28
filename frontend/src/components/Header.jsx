@@ -56,9 +56,6 @@ export default function Header() {
             </div>
           ) : (
             <div className="flex items-center gap-4">
-              <div className="text-sm text-gray-400">
-                Plan: <span className="text-cyan-400 font-medium">{user.plan}</span>
-              </div>
               <div className="relative group">
                 <button className="text-gray-300 hover:text-white transition-colors">
                   {user.email}
@@ -68,9 +65,6 @@ export default function Header() {
                     <Link to="/workspace" className="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800/50">
                       Workspace
                     </Link>
-                    <div className="px-4 py-2 text-xs text-gray-500">
-                      Account: {user.plan}
-                    </div>
                     <button
                       onClick={handleLogout}
                       className="block w-full text-left px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-gray-800/50"

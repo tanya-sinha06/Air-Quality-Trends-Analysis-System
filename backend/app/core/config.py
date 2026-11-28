@@ -12,7 +12,7 @@ class Settings:
 
     @property
     def DEFAULT_PLAN(self) -> str:
-        return os.getenv("DEFAULT_PLAN", "free")
+        return os.getenv("DEFAULT_PLAN", "enterprise")
 
     @property
     def JWT_SECRET(self) -> str:

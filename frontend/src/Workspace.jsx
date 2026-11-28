@@ -130,8 +130,8 @@ function FloatingNav({ activeTab, setActiveTab, userPlan }) {
         { id: 'assistant', label: 'AI Assistant', icon: MessageIcon, plans: ['enterprise'] }
     ];
 
-    // Filter tabs based on user plan
-    const tabs = allTabs.filter(tab => tab.plans.includes(userPlan?.toLowerCase() || 'free'));
+    // Show all tabs in unrestricted demo mode
+    const tabs = allTabs;
 
     return (
         <motion.nav
@@ -627,14 +627,9 @@ export default function Workspace() {
     const [activeTab, setActiveTab] = useState('data');
     const [hz, setHz] = useState(null);
 
-    // Define plan-based tab access
-    const getAvailableTabs = (plan) => {
-        const planTabs = {
-            'free': ['data'],
-            'pro': ['data', 'compare', 'forecast'],
-            'enterprise': ['data', 'compare', 'forecast', 'assistant']
-        };
-        return planTabs[plan?.toLowerCase()] || planTabs['free'];
+    // All tabs enabled for unrestricted demo mode
+    const getAvailableTabs = () => {
+        return ['data', 'compare', 'forecast', 'assistant'];
     };
 
     // Ensure active tab is valid for user's plan
@@ -1038,12 +1033,12 @@ export default function Workspace() {
                         scrapeLoading={scrapeLoading}
                         scrapeRes={scrapeRes}
                         scrapeChartData={scrapeChartData}
-                        userPlan={user?.plan}
+                        userPlan="enterprise"
                     />
                 )}
 
                 {/* City Comparison Tab */}
-                {activeTab === 'compare' && (user?.plan?.toLowerCase() === 'pro' || user?.plan?.toLowerCase() === 'enterprise') && (
+                {activeTab === 'compare' && (
                     <ComparisonTab
                         cmpInput={cmpInput}
                         setCmpInput={setCmpInput}
@@ -1058,12 +1053,12 @@ export default function Workspace() {
                         cmpCombinedData={cmpCombinedData}
                         cmpCities={cmpCities}
                         agentOut={agentOut}
-                        userPlan={user?.plan}
+                        userPlan="enterprise"
                     />
                 )}
 
                 {/* Forecast Tab */}
-                {activeTab === 'forecast' && (user?.plan?.toLowerCase() === 'pro' || user?.plan?.toLowerCase() === 'enterprise') && (
+                {activeTab === 'forecast' && (
                     <ForecastTab
                         fcInput={fcInput}
                         setFcInput={setFcInput}
@@ -1080,12 +1075,12 @@ export default function Workspace() {
                         setShowCI={setShowCI}
                         fcCombined={fcCombined}
                         setFcCombined={setFcCombined}
-                        userPlan={user?.plan}
+                        userPlan="enterprise"
                     />
                 )}
 
                 {/* AI Assistant Tab */}
-                {activeTab === 'assistant' && user?.plan?.toLowerCase() === 'enterprise' && (
+                {activeTab === 'assistant' && (
                     <GlassPanel title="AI Assistant" index={3}>
                         <ChatInterface
                             prompt={prompt}
@@ -1099,63 +1094,10 @@ export default function Workspace() {
                     </GlassPanel>
                 )}
 
-                {/* Plan Upgrade Prompt */}
-                {activeTab === 'compare' && !(user?.plan?.toLowerCase() === 'pro' || user?.plan?.toLowerCase() === 'enterprise') && (
-                    <GlassPanel title="City Comparison Analysis" index={1}>
-                        <div className="text-center py-12">
-                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 flex items-center justify-center">
-                                <BarChartIcon />
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-3">Upgrade to Pro Plan</h3>
-                            <p className="text-gray-400 mb-6 max-w-md mx-auto">
-                                City comparison analysis is available with Pro and Enterprise plans. 
-                                Compare PM2.5 levels across multiple cities with interactive visualizations.
-                            </p>
-                            <button className="px-6 py-3 bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-lg font-medium hover:from-purple-600 hover:to-pink-600 transition-all duration-300">
-                                Upgrade to Pro
-                            </button>
-                        </div>
-                    </GlassPanel>
-                )}
-
-                {activeTab === 'forecast' && user?.plan?.toLowerCase() === 'free' && (
-                    <GlassPanel title="AI-Powered Forecasting" index={2}>
-                        <div className="text-center py-12">
-                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-r from-green-500/20 to-cyan-500/20 flex items-center justify-center">
-                                <CpuIcon />
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-3">Upgrade to Pro Plan</h3>
-                            <p className="text-gray-400 mb-6 max-w-md mx-auto">
-                                AI-powered forecasting is available with Pro and Enterprise plans. 
-                                Predict future air quality trends using advanced machine learning models.
-                            </p>
-                            <button className="px-6 py-3 bg-gradient-to-r from-green-500 to-cyan-500 text-white rounded-lg font-medium hover:from-green-600 hover:to-cyan-600 transition-all duration-300">
-                                Upgrade to Pro
-                            </button>
-                        </div>
-                    </GlassPanel>
-                )}
-
-                {activeTab === 'assistant' && user?.plan?.toLowerCase() !== 'enterprise' && (
-                    <GlassPanel title="AI Assistant" index={3}>
-                        <div className="text-center py-12">
-                            <div className="w-16 h-16 mx-auto mb-6 rounded-full bg-gradient-to-r from-orange-500/20 to-red-500/20 flex items-center justify-center">
-                                <MessageIcon />
-                            </div>
-                            <h3 className="text-xl font-semibold text-white mb-3">Upgrade to Enterprise Plan</h3>
-                            <p className="text-gray-400 mb-6 max-w-md mx-auto">
-                                AI Assistant is available with Enterprise plan. 
-                                Get natural language queries for instant air quality insights and analysis.
-                            </p>
-                            <button className="px-6 py-3 bg-gradient-to-r from-orange-500 to-red-500 text-white rounded-lg font-medium hover:from-orange-600 hover:to-red-600 transition-all duration-300">
-                                Upgrade to Enterprise
-                            </button>
-                        </div>
-                    </GlassPanel>
-                )}
+                {/* Plan upgrade prompts hidden for unrestricted demo mode */}
             </main>
 
-            <FloatingNav activeTab={activeTab} setActiveTab={setActiveTab} userPlan={user?.plan} />
+            <FloatingNav activeTab={activeTab} setActiveTab={setActiveTab} userPlan="enterprise" />
         </div>
     );
 }

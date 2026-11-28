@@ -26,15 +26,14 @@ The system aggregates multi-source PM2.5 and PM10 data, performs comparative ana
 - Confidence intervals and backtesting (MAE, RMSE)
 - Single-city and multi-city prediction support
 
-### 🤖 LLM-Based Planning Agent (Enterprise Tier)
+### 🤖 LLM-Based Planning Agent
 - Natural-language queries converted into executable analysis plans
 - Uses a **critic-based reflection pattern** to ensure security and capability limits
 - Transparent execution traces for explainability
 
-### 🔐 Security & Tiered Access
+### 🔐 Security & Authentication
 - JWT-based authentication with bcrypt password hashing
-- Subscription tiers: **Free, Pro, Enterprise**
-- Plan-based enforcement of data windows, city limits, and forecast horizons
+- Secure HTTP-only cookie session management
 
 ### 🧾 Professional Reporting
 - Auto-generated **PDF reports** with charts and KPI tables
@@ -72,8 +71,6 @@ This architecture enables scalability, security, and clear separation of concern
 - **Explainability:** Interpretable SARIMAX models + execution traces  
 - **Transparency:** Visible data sources, KPIs, and agent steps  
 - **Privacy:** No personal location tracking; secure credential handling  
-
-![AirSense Landing Page](screenshots/Screenshot%202025-12-17%20025126.png)
 
 ![AirSense Forecasting Page](screenshots/Screenshot%202025-12-17%20025447.png)
 
